@@ -65,6 +65,14 @@ h2::before { content:"$ "; color:var(--muted); }
 .content-row-main p { margin-top:8px; color:var(--muted); font-size:13px; white-space:pre-line; }
 .content-row > span { color:var(--accent); font-size:12px; white-space:nowrap; }
 #contact-text { font-size:14px; }
+.contribution-group + .contribution-group { margin-top:22px; }
+.contribution-group h3 { display:flex; align-items:baseline; flex-wrap:wrap; gap:0 12px; margin:0 0 6px; font-size:15px; color:var(--heading); }
+.contribution-group h3 a { font-size:12px; font-weight:400; overflow-wrap:anywhere; color:var(--muted); }
+.contribution-group ul { list-style:none; margin:0 0 0 4px; padding:0 0 0 16px; border-left:1px solid var(--line); }
+.contribution-group li { display:flex; flex-wrap:wrap; align-items:baseline; gap:4px 12px; font-size:13px; }
+.contribution-group li + li { margin-top:14px; }
+.contribution-group time { margin-left:auto; color:var(--accent); font-size:12px; }
+.contribution-group p { flex:1 0 100%; min-width:0; margin:0; overflow-wrap:anywhere; }
 .note-group { margin-bottom:24px; }
 .note-group h3 { color:var(--heading); font-size:14px; line-height:1.7; font-weight:500; margin:0 0 10px; }
 .note-children { list-style:none; margin:0 0 0 4px; padding:2px 0 2px 16px; border-left:1px solid var(--line); }

@@ -87,6 +87,33 @@ function renderList(targetId, items, emptyText) {
   });
 }
 
+function renderContributions(language) {
+  const target = document.getElementById("open-source-list");
+  target.replaceChildren();
+  for (const { project, repo, prs } of shared.contributions) {
+    const group = document.createElement("section");
+    group.className = "contribution-group";
+    const heading = document.createElement("h3");
+    const repoURL = "https://github.com/" + repo;
+    heading.append(project, createLink({ href: repoURL, label: repo }));
+    group.appendChild(heading);
+    const list = document.createElement("ul");
+    for (const pr of prs) {
+      const row = document.createElement("li");
+      const link = createLink({ href: repoURL + "/pull/" + pr.number, label: "PR #" + pr.number });
+      const date = document.createElement("time");
+      date.dateTime = pr.merged;
+      date.textContent = (language === "zh" ? "已合并 · " : "Merged · ") + pr.merged;
+      const description = document.createElement("p");
+      description.textContent = pr[language];
+      row.append(link, date, description);
+      list.appendChild(row);
+    }
+    group.appendChild(list);
+    target.appendChild(group);
+  }
+}
+
 function renderLinks(language) {
   const heroLinks = document.getElementById("hero-links");
   heroLinks.replaceChildren();
@@ -115,6 +142,7 @@ function renderPage(language) {
   text("nav-news", page.nav[1]);
   text("nav-education", page.nav[2]);
   text("nav-projects", page.nav[4]);
+  text("nav-open-source", page.sections.openSourceNav);
   text("nav-notes", page.sections.notesTitle);
   text("nav-awards", page.nav[5]);
   text("nav-contact", page.nav[6]);
@@ -135,6 +163,7 @@ function renderPage(language) {
   text("education-title", page.sections.educationTitle);
   text("projects-eyebrow", page.sections.projectsEyebrow);
   text("projects-title", page.sections.projectsTitle);
+  text("open-source-title", page.sections.openSourceTitle);
   text("notes-title", page.sections.notesTitle);
   text("awards-eyebrow", page.sections.awardsEyebrow);
   text("awards-title", page.sections.awardsTitle);
@@ -146,6 +175,7 @@ function renderPage(language) {
   renderList("news-list", page.news, page.newsEmpty);
   renderList("education-list", page.education, "");
   renderList("projects-list", page.projects, page.projectsEmpty);
+  renderContributions(language);
   renderList("notes-list", page.notes, page.notesEmpty);
   renderList("awards-list", page.awards, page.awardsEmpty);
   observeNewElements();

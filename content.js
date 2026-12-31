@@ -1,6 +1,40 @@
 // 所有中英文内容都集中在这里。修改后刷新浏览器即可看到效果。
+const contributions = [
+  {
+    project: "SGLang",
+    repo: "sgl-project/sglang",
+    prs: [{
+      number: 52326,
+      merged: "2026-12-31",
+      en: "Tuned BF16 fused MoE for Qwen3.5-35B-A3B on the NVIDIA A800. Latency fell by 8.08% at 512 tokens, and P95 time to first token fell by 3.87% on LongBench Qasper.",
+      zh: "为 Qwen3.5-35B-A3B 调优 NVIDIA A800 上的 BF16 Fused MoE 配置。512 Token 下算子耗时降低 8.08%，LongBench Qasper 测试中 P95 首 Token 延迟降低 3.87%。",
+    }],
+  },
+  {
+    project: "Relax",
+    repo: "redai-studio/Relax",
+    prs: [{
+      number: 1187,
+      merged: "2026-12-24",
+      en: "Removed a manual flag in Xiaohongshu’s Relax so all 22 Kimi K3 expert-splitting tests run automatically when CUDA is available.",
+      zh: "移除小红书 Relax 中的手动开关，让 22 个 Kimi K3 专家切分测试用例在 CUDA 可用时自动运行。",
+    }],
+  },
+  {
+    project: "FlagGems",
+    repo: "flagos-ai/FlagGems-sglang",
+    prs: [{
+      number: 42,
+      merged: "2026-09-14",
+      en: "Implemented Mamba’s chunk_cumsum in Triton for FlagGems-SGLang, fusing bias addition, Softplus and a chunk-wise prefix sum in one kernel.",
+      zh: "为 FlagGems-SGLang 实现 Mamba 的 chunk_cumsum 算子，在一个 Triton 内核中融合偏置加法、Softplus 和分块前缀和。",
+    }],
+  },
+];
+
 window.PORTFOLIO_CONTENT = {
   shared: {
+    contributions,
     name: "Fangcai Zhao",
     initials: "FZ",
     cvHref: "./assets/Fangcai-Zhao-CV.pdf",
@@ -11,7 +45,7 @@ window.PORTFOLIO_CONTENT = {
     name: "Fangcai Zhao",
     pageTitle: "Fangcai Zhao — Personal Homepage",
     description: "Fangcai Zhao — AI systems, GPU computing, and efficient inference.",
-    nav: ["About", "News", "Education", "Publications", "Projects", "Awards", "Contact"],
+    nav: ["About", "News", "Education", "Publications", "Research & Engineering", "Awards", "Contact"],
     role: "AI Systems · GPU Computing · Inference Optimization",
     affiliation: "Master’s Student",
     location: "Suzhou / Beijing, China",
@@ -27,7 +61,9 @@ window.PORTFOLIO_CONTENT = {
       publicationsEyebrow: "Research output",
       publicationsTitle: "Publications",
       projectsEyebrow: "Selected work",
-      projectsTitle: "Projects",
+      projectsTitle: "Research & Engineering",
+      openSourceNav: "Open Source",
+      openSourceTitle: "Open Source Contributions",
       notesTitle: "Notes",
       awardsEyebrow: "Recognition",
       awardsTitle: "Awards",
@@ -99,7 +135,7 @@ window.PORTFOLIO_CONTENT = {
     name: "赵方材",
     pageTitle: "赵方材 — 个人主页",
     description: "赵方材的个人主页，关注人工智能系统、GPU 计算与高效推理。",
-    nav: ["介绍", "动态", "教育", "论文", "项目", "荣誉", "联系"],
+    nav: ["介绍", "动态", "教育", "论文", "研究与工程内容", "荣誉", "联系"],
     role: "人工智能系统 · GPU 计算 · 推理优化",
     affiliation: "硕士",
     location: "中国 · 苏州 / 北京",
@@ -115,7 +151,9 @@ window.PORTFOLIO_CONTENT = {
       publicationsEyebrow: "研究成果",
       publicationsTitle: "论文",
       projectsEyebrow: "代表工作",
-      projectsTitle: "项目",
+      projectsTitle: "研究与工程内容",
+      openSourceNav: "开源贡献",
+      openSourceTitle: "开源贡献",
       notesTitle: "笔记",
       awardsEyebrow: "荣誉与奖励",
       awardsTitle: "荣誉",
@@ -176,7 +214,7 @@ window.PORTFOLIO_CONTENT = {
     ],
     newsEmpty: "论文、比赛、实习和报告等近期进展将在这里更新。",
     publicationsEmpty: "论文列表正在整理，之后会在这里更新。",
-    projectsEmpty: "研究与工程项目将在这里更新。",
+    projectsEmpty: "研究与工程内容将在这里更新。",
     awardsEmpty: "奖项与荣誉将在这里补充。",
     contactText:
       "如果对我的论文或者项目有兴趣，欢迎和我联系沟通。如果有研究型实习的机会，那将十分感激！",
