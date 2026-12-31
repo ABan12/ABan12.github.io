@@ -59,13 +59,6 @@ window.PORTFOLIO_CONTENT = {
       },
     ],
     notes: [{
-      title: "mini-SGLang",
-      children: [{
-        title: "Week 1 · Qwen3 Inference, Model Execution & KV Cache",
-        meta: "2026-09-20",
-        href: "./notes/mini-sglang/week01-qwen3-inference-organized.md",
-      }],
-    }, {
       title: "From FlashAttention to FA3 and FlashDecoding",
       meta: "2026-09-16",
       href: "./notes/flashattention-fa1-fa3-flashdecoding.md",
@@ -155,13 +148,6 @@ window.PORTFOLIO_CONTENT = {
       },
     ],
     notes: [{
-      title: "mini-SGLang",
-      children: [{
-        title: "Week 1 · 跑通 Qwen3 推理，理解模型执行与 KV Cache",
-        meta: "2026-09-20",
-        href: "./notes/mini-sglang/week01-qwen3-inference-organized.md",
-      }],
-    }, {
       title: "从 FlashAttention 到 FA3，再到 FlashDecoding",
       meta: "2026-09-16",
       href: "./notes/flashattention-fa1-fa3-flashdecoding.md",
