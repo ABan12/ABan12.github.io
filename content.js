@@ -35,6 +35,21 @@ window.PORTFOLIO_CONTENT = {
     },
     news: [
       {
+        title: "SGLang merged my BF16 fused MoE tuning for the NVIDIA A800. At 512 tokens, operator latency fell by 8.08% (PR #52326).",
+        meta: "2026-12-31",
+        href: "https://github.com/sgl-project/sglang/pull/52326",
+      },
+      {
+        title: "Xiaohongshu’s Relax merged my change to run 22 Kimi K3 expert-splitting tests automatically when CUDA is available (PR #1187).",
+        meta: "2026-12-24",
+        href: "https://github.com/redai-studio/Relax/pull/1187",
+      },
+      {
+        title: "FlagGems-SGLang merged my Triton implementation of Mamba’s chunk_cumsum operator (PR #42).",
+        meta: "2026-09-14",
+        href: "https://github.com/flagos-ai/FlagGems-sglang/pull/42",
+      },
+      {
         title: "Placed first for kv_rmsnorm_rope_cache on the Ascend track at the FlagOS 48-Hour Operator Bounty Challenge (Shanghai, Stop 5).",
         meta: "2026-09-10",
       },
@@ -114,6 +129,21 @@ window.PORTFOLIO_CONTENT = {
       contact: "联系",
     },
     news: [
+      {
+        title: "SGLang 合并了我为 NVIDIA A800 调优的 BF16 Fused MoE 配置，512 Token 下算子耗时降低 8.08%（PR #52326）。",
+        meta: "2026-12-31",
+        href: "https://github.com/sgl-project/sglang/pull/52326",
+      },
+      {
+        title: "小红书 Relax 合并了我的测试改动，在支持 CUDA 的环境中自动运行 22 个 Kimi K3 专家切分测试用例（PR #1187）。",
+        meta: "2026-12-24",
+        href: "https://github.com/redai-studio/Relax/pull/1187",
+      },
+      {
+        title: "我用 Triton 实现的 Mamba chunk_cumsum 算子已合入 FlagGems-SGLang（PR #42）。",
+        meta: "2026-09-14",
+        href: "https://github.com/flagos-ai/FlagGems-sglang/pull/42",
+      },
       {
         title: "在 FlagOS 48小时算子赏金挑战赛（上海·第5站）中，获昇腾专项榜 kv_rmsnorm_rope_cache 算子第一。",
         meta: "2026-09-10",
