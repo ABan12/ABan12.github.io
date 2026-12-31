@@ -89,15 +89,32 @@ function renderList(targetId, items, emptyText) {
 
 function renderContributions(language) {
   const target = document.getElementById("open-source-list");
+  const expanded = new Set(Array.from(target.querySelectorAll("button[aria-expanded=true]"), button => button.getAttribute("aria-controls")));
   target.replaceChildren();
   for (const { project, repo, prs } of shared.contributions) {
     const group = document.createElement("section");
     group.className = "contribution-group";
     const heading = document.createElement("h3");
     const repoURL = "https://github.com/" + repo;
-    heading.append(project, createLink({ href: repoURL, label: repo }));
+    const button = document.createElement("button");
+    button.type = "button";
+    button.className = "pr-toggle";
+    heading.append(project, createLink({ href: repoURL, label: repo }), button);
     group.appendChild(heading);
     const list = document.createElement("ul");
+    list.id = "prs-" + project.toLowerCase();
+    button.setAttribute("aria-controls", list.id);
+    function toggle(open) {
+      list.hidden = !open;
+      button.setAttribute("aria-expanded", String(open));
+      const label = language === "zh"
+        ? (open ? "收起 PR" : "展开 PR")
+        : (open ? "Hide PRs" : "Show PRs");
+      button.textContent = label + " (" + prs.length + ")";
+      button.setAttribute("aria-label", project + " · " + button.textContent);
+    }
+    toggle(expanded.has(list.id));
+    button.addEventListener("click", () => toggle(list.hidden));
     for (const pr of prs) {
       const row = document.createElement("li");
       const link = createLink({ href: repoURL + "/pull/" + pr.number, label: "PR #" + pr.number });
